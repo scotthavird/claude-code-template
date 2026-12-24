@@ -4,7 +4,10 @@
 # corresponding JSONL log file exists.
 #
 # Per-tool breakdown uses the duration_ms field added to PostToolUse
-# payloads in v2.1.121. The hook never blocks (always exit 0).
+# payloads in v2.1.121. The model and context window size come from the
+# `model` and `context_window.context_window_size` fields that Stop hooks
+# receive since v2.1.345; on older versions they are left out.
+# The hook never blocks (always exit 0).
 
 set -u
 
@@ -23,6 +26,17 @@ min=$(( dur_s / 60 ))
 sec=$(( dur_s % 60 ))
 
 printf 'Session: %s turns · %dm%ds · $%s' "$turns" "$min" "$sec" "$cost" >&2
+
+# Model and context window size (v2.1.345+). Each is omitted when missing.
+model="$(printf '%s' "$payload" | jq -r '.model | strings' 2>/dev/null)"
+context="$(printf '%s' "$payload" | jq -r '
+    .context_window.context_window_size | numbers
+    | if . >= 1000000 then "\(. / 100000 | floor / 10)M"
+      elif . >= 1000 then "\(. / 1000 | floor)k"
+      else tostring end
+  ' 2>/dev/null)"
+[ -n "$model" ] && printf ' · %s' "$model" >&2
+[ -n "$context" ] && printf ' · %s context' "$context" >&2
 
 # Per-tool timing breakdown using duration_ms from PostToolUse log.
 posttool_log="logs/PostToolUse-events.jsonl"

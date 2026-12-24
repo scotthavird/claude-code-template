@@ -91,7 +91,7 @@ payload as JSON on stdin.
 | `PostToolUse` (Bash\|Read\|Grep)          | `redact-secrets.sh`       | Rewrites tool output via `updatedToolOutput` (v2.1.122) to redact secrets                                                                             |
 | `PreCompact`                              | `pre-compact.sh`          | Saves a checkpoint to `.claude/checkpoints/` before compaction (v2.1.105)                                                                             |
 | `Notification` (prompts, idle, `agent_*`) | `notify-agent.sh`         | Desktop ping via `terminalSequence` OSC 9/777 (v2.1.141) or osascript/notify-send when a session or background agent (v2.1.198) needs you or finishes |
-| `Stop`                                    | `session-cost.sh`         | Cost summary + per-tool `duration_ms` breakdown (v2.1.121)                                                                                            |
+| `Stop`                                    | `session-cost.sh`         | Cost summary + per-tool `duration_ms` breakdown (v2.1.121), model and context window size (v2.1.345)                                                  |
 | All events                                | `log-hook-event.sh`       | JSONL logging for later analysis                                                                                                                      |
 
 See [docs/hooks-cookbook.md](docs/hooks-cookbook.md) for details.

@@ -79,7 +79,7 @@ template's `pr-reviewer` subagent and `/code-review` for the built-in review.
 - **Notify when an agent needs you** — background agents and permission prompts ping the desktop via `terminalSequence` (OSC 9/777) or osascript/notify-send
 - **Redact secrets from tool output** — uses v2.1.122 `updatedToolOutput` to scrub keys/JWTs/PATs before the model sees them
 - **PreCompact checkpoint** — saves session state before compaction drops context (v2.1.105+)
-- **Session cost on stop** — total cost plus per-tool `duration_ms` breakdown (v2.1.121+)
+- **Session cost on stop** — total cost plus per-tool `duration_ms` breakdown (v2.1.121+), with the model and context window size (v2.1.345+)
 
 ### Parallel and background agents
 
