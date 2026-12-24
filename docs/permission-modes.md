@@ -154,6 +154,54 @@ prompt, even in auto mode:
 }
 ```
 
+## Deny rules for MCP tools
+
+`Read(...)` deny rules cover Claude Code's built-in tools, not MCP servers.
+This template ships a `filesystem` MCP server, so with `Read(.env)` alone
+Claude could still open `.env` through `mcp__filesystem__read_text_file`.
+
+Claude Code **v2.1.352 or later** accepts deny and ask rules on one
+parameter of an MCP tool, written `mcp__<server>__<tool>(param:value)`:
+
+```json
+{
+  "permissions": {
+    "deny": ["mcp__filesystem__read_text_file(path:*.env*)"],
+    "ask": ["mcp__filesystem__write_file(path:*.github/*)"]
+  }
+}
+```
+
+The deny rule blocks the call in every mode. The ask rule prompts before
+Claude writes to a workflow file. `*` matches any characters, `/` included,
+and letter case is ignored. If the parameter is a list, such as `paths` on
+`read_multiple_files`, one matching element blocks the whole call.
+
+`.claude/settings.json` denies `*.env*` and `*secrets/*` for the
+`filesystem` tools that read, write, edit, copy from or move a file, and for
+`ReadMcpResourceTool`, which can read the same files as `file://` resources.
+Two short globs cover relative, `./`, `~/` and absolute paths. Run
+`bash scripts/test-mcp-permission-rules.sh` after you change them.
+
+Limits to know about:
+
+- **Older CLIs ignore these rules.** On v2.1.351 the MCP server still
+  returned `.env`, while the `Read` rules kept working.
+- **The text Claude sends is matched, not the file it leads to.** A symlink
+  with another name, a percent-encoded resource URI, or a Windows path
+  written `secrets\key.txt` isn't caught.
+- **The globs are broad.** `.env.example` and `.envrc` are blocked too, and
+  so is any folder whose name ends in `secrets`. If the project itself sits
+  under such a folder, absolute paths to all of its files are blocked.
+- **One tool and one parameter per rule.** Rules for a whole server or a tool
+  glob, such as `mcp__filesystem__*(path:x)`, are skipped, and so are allow
+  rules with a parameter.
+- **Only the tools named are covered.** Add rules for any other server that
+  can open files. To turn one off completely, deny `mcp__<server>`.
+
+See [Match a parameter on an MCP tool](https://code.claude.com/docs/en/permissions#match-a-parameter-on-an-mcp-tool)
+in the official docs.
+
 ## This template's default
 
 `.claude/settings.json` sets **no** `permissions.defaultMode`. Here is why:

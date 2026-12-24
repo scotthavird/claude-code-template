@@ -186,6 +186,7 @@ Instructions for the skill...
 - `logs/` is gitignored — hook logs may contain sensitive prompts/outputs.
 - `.claude/settings.local.json` is gitignored — put personal API keys there.
 - Permission rules deny `Read(.env)`, `Read(./secrets/**)`, `Bash(rm -rf:*)`, `Bash(sudo:*)`, and pipe-to-shell patterns by default.
+- `Read` rules don't cover MCP tools, so matching [parameter rules](docs/permission-modes.md#deny-rules-for-mcp-tools) keep the `filesystem` MCP server away from `.env*` and `secrets/` too. They need Claude Code v2.1.352 or later; older versions ignore them.
 - The PreToolUse hook `block-dangerous-bash.sh` provides a second layer.
 - The devcontainer firewall restricts egress to a fixed allowlist.
 
