@@ -230,7 +230,6 @@
   },
 
   "includeCoAuthoredBy": true,
-  "cleanupPeriodDays": 30,
 
   "enableAllProjectMcpServers": false,
   "enabledMcpjsonServers": ["filesystem", "git", "fetch"]
