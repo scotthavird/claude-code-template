@@ -31,6 +31,7 @@ scripts/
 ├── log-hook-event.sh     JSONL event logger
 ├── analyze-logs.py       log analyzer
 └── ci-review.sh          headless-mode PR review example
+REVIEW.md                 review rules for the built-in /code-review; check with scripts/test-review-md.sh
 ```
 
 ## Slash commands
@@ -70,7 +71,7 @@ scripts/
 
 | Skill               | Triggers on                                                |
 | ------------------- | ---------------------------------------------------------- |
-| `code-review`       | Code review / PR / pre-commit context                      |
+| `review-checklist`  | Code review / PR / pre-commit context                      |
 | `db-migration`      | Schema changes, ORM model work                             |
 | `test-writing`      | Writing or discussing tests                                |
 | `api-design`        | HTTP/REST/GraphQL/RPC interface work                       |
