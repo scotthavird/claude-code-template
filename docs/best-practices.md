@@ -55,6 +55,25 @@ pin a mode.
   posts one structured write-up. It used to be called `/review` and was
   renamed so it no longer shadows the built-in alias.
 
+### Tailor `/code-review` with `REVIEW.md`
+
+Put review-only rules in a `REVIEW.md` at the repo root (v2.1.333+) and keep
+general project context in `CLAUDE.md`. This template's
+[`REVIEW.md`](../REVIEW.md) is a starting point: what to always flag, what
+to skip, and how to cite findings. You can also add a `REVIEW.md` to a
+subfolder (v2.1.334+) for extra checks on changes under it. Folder files
+apply when you review a commit range or give no target, and not in folders
+such as `tests/`, `examples/` or `vendor/`.
+
+- **Merge it first.** `/code-review` reads the copy on `origin`'s default
+  branch as of your last fetch, so edits on a feature branch don't count yet.
+- **Don't name a skill or command `code-review`.** Yours would replace the
+  built-in one, and `REVIEW.md` would never be read.
+- After an edit, run `bash scripts/test-review-md.sh`. It checks the length
+  and that every path the file names still exists.
+
+See the [official docs](https://code.claude.com/docs/en/code-review-customize).
+
 ## Keep going until done: `/goal`
 
 `/goal <condition>` (v2.1.139+) keeps Claude taking turns until the

@@ -56,7 +56,7 @@ cat <<'EOF'
 Available features:
   • Slash commands         .claude/commands/     (/commit, /pr, /pr-review, /debug, …)
   • Subagents              .claude/agents/       (security-auditor, debugger, …)
-  • Skills (auto-trigger)  .claude/skills/       (code-review, test-writing, …)
+  • Skills (auto-trigger)  .claude/skills/       (review-checklist, test-writing, …)
   • Output styles          .claude/output-styles/  (concise, educational, review)
   • Status line            .claude/statusline/
   • Hooks                  scripts/hooks/        (format-on-save, block-dangerous, …)

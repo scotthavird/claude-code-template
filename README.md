@@ -57,6 +57,11 @@ Full gallery: [docs/features](docs/features/README.md).
 built-in `/review` an alias of `/code-review`. Use `/pr-review` for the
 template's `pr-reviewer` subagent and `/code-review` for the built-in review.
 
+[`REVIEW.md`](REVIEW.md) customizes `/code-review` (v2.1.333+): what to always
+flag, what to skip, and how to cite findings. Edit it to fit your project. You
+get it by forking or copying the repo; the plugin install doesn't include it.
+See [best practices](docs/best-practices.md#tailor-code-review-with-reviewmd).
+
 ### Subagents (7)
 
 `security-auditor` `doc-generator` `test-runner` `pr-reviewer`
@@ -64,8 +69,11 @@ template's `pr-reviewer` subagent and `/code-review` for the built-in review.
 
 ### Skills (7, auto-triggered)
 
-`code-review` `db-migration` `test-writing` `api-design`
+`review-checklist` `db-migration` `test-writing` `api-design`
 `performance-audit` `accessibility` `effort-aware`
+
+`review-checklist` used to be called `code-review`. A project skill with that
+name replaces the built-in `/code-review`, which then never reads `REVIEW.md`.
 
 ### Output styles (3)
 
@@ -122,6 +130,7 @@ scripts/             hook scripts + agents-status + log analyzer + CI review
 sdk/                 TypeScript + Python SDK starters
 showcase/            Feature Showcase Pipeline: spec.yaml → real recording → Remotion film + docs page
 CLAUDE.md            persistent system prompt
+REVIEW.md            review rules for the built-in /code-review (not part of the plugin install)
 ```
 
 ## Documentation

@@ -20,6 +20,7 @@ Plus, at the repo root:
 .claude-plugin/        plugin.json + marketplace.json (makes this installable)
 .mcp.json              project-scoped MCP servers
 CLAUDE.md              persistent instructions loaded every session
+REVIEW.md              rules for the built-in /code-review only
 ```
 
 ## Loading order

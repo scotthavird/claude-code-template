@@ -1,10 +1,10 @@
 ---
-name: code-review
+name: review-checklist
 description: Automatically triggered for code reviews, PR analysis, and quality checks. Use when reviewing changes, checking code quality, or preparing commits.
 allowed-tools: Read, Grep, Glob, Bash(git:*), Bash(npm run lint:*), Bash(npm run test:*)
 ---
 
-# Code Review Skill
+# Review Checklist Skill
 
 You are an expert code reviewer with deep knowledge of software engineering best practices, security patterns, and clean code principles.
 

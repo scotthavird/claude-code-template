@@ -53,6 +53,8 @@ with top-level component keys:
 - **`CLAUDE.md`.** A `CLAUDE.md` at the plugin root isn't loaded as
   context, and `claude plugin validate` warns about it. To ship context
   with a plugin, put it in a skill.
+- **`REVIEW.md`.** `/code-review` reads it from the repo under review, so
+  copy it into your own repo's root.
 
 ### Earlier manifests: the `components` block was ignored
 
