@@ -74,6 +74,22 @@ prints a one-liner to stderr. As of v2.1.121, `PostToolUse` payloads
 include `duration_ms`; the script now tails `logs/PostToolUse-events.jsonl`
 to add a "top tools by time" breakdown.
 
+On v2.1.345 or later, `Stop` hooks also receive `model` and
+`context_window.context_window_size`, and the script adds both after the
+cost:
+
+```
+Session: 3 turns · 1m5s · $0.42 · claude-opus-5-5 · 1M context
+```
+
+On older versions the fields are missing and the line leaves them out. The
+size is the model's full window; the auto-compact window can be smaller.
+
+Known gap: the documented `Stop` input has no cost, duration or turn count
+(checked on v2.1.357), so those three print as 0 in a live session.
+
+Tests: `bash scripts/hooks/test-session-cost.sh`.
+
 ### 5. Save a checkpoint before context compaction
 
 See [`scripts/hooks/pre-compact.sh`](../scripts/hooks/pre-compact.sh).
