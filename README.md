@@ -196,6 +196,7 @@ Instructions for the skill...
 - `.claude/settings.local.json` is gitignored — put personal API keys there.
 - Permission rules deny `Read(.env)`, `Read(./secrets/**)`, `Bash(rm -rf:*)`, `Bash(sudo:*)`, and pipe-to-shell patterns by default.
 - `Read` rules don't cover MCP tools, so matching [parameter rules](docs/permission-modes.md#deny-rules-for-mcp-tools) keep the `filesystem` MCP server away from `.env*` and `secrets/` too. They need Claude Code v2.1.352 or later; older versions ignore them.
+- Optional: [block writes outside the project](docs/permission-modes.md#block-writes-outside-the-project-opt-in) for Claude's file tools (v2.1.314 or later). It's off by default because it limits background agents. Plugin installs don't include the setting or its example, so add it to your own settings.
 - The PreToolUse hook `block-dangerous-bash.sh` provides a second layer.
 - The devcontainer firewall restricts egress to a fixed allowlist.
 

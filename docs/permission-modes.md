@@ -202,6 +202,60 @@ Limits to know about:
 See [Match a parameter on an MCP tool](https://code.claude.com/docs/en/permissions#match-a-parameter-on-an-mcp-tool)
 in the official docs.
 
+## Block writes outside the project (opt-in)
+
+`permissions.blockWritesOutsideWorkingDirectories` makes the `Write`, `Edit`
+and `NotebookEdit` tools refuse paths outside the working directories in every
+mode, including `bypassPermissions`. It needs Claude Code **v2.1.314 or
+later**.
+
+**It's off in this template** because it gets in the way of
+[background agents](agent-view.md#how-file-edits-are-isolated). To turn it on
+for yourself, copy the key from `.claude/settings.local.json.example` to
+`.claude/settings.local.json` and remove the `// ` in front of it:
+
+```json
+{
+  "permissions": {
+    "blockWritesOutsideWorkingDirectories": true
+  }
+}
+```
+
+For the whole team, put it in `.claude/settings.json`. For all your projects,
+put it in `~/.claude/settings.json`. Then restart Claude Code.
+
+What changes when it's on:
+
+- **Worktree tools go away.** Claude loses `EnterWorktree` and
+  `ExitWorktree`, so a plain `claude --bg` session can't edit your main
+  checkout. Start it with `claude --bg --worktree` instead.
+- **Isolated subagents** (`isolation: worktree`) can't edit files when their
+  worktree is outside the working directories. Add the repo's
+  `.claude/worktrees` directory, as shown below.
+- **Settings files are refused too**, even inside the project, because a
+  settings file could lift the block. Edit those yourself.
+- **Some of Claude Code's own files stay writable**: plan files, the session
+  scratchpad, and `.md` files in the project's auto memory.
+
+It doesn't limit shell commands, MCP tools or the programs hooks run. Use
+[sandboxing](https://code.claude.com/docs/en/sandboxing) to limit where shell
+commands write.
+
+**Allow another folder:** run `/add-dir <directory>`, start with
+`claude --add-dir <directory>`, or list it under
+`permissions.additionalDirectories` in `~/.claude/settings.json`. A folder
+listed only in the repo's `.claude/settings.json` stays blocked, and an
+`allow` rule doesn't help.
+
+**Turn it off:** remove the key from every settings file that sets it, then
+restart. Setting `false` in one file doesn't override `true` in another.
+
+`bash scripts/test-write-boundary.sh` checks that the example stays valid and
+the shared settings leave the block off. If you turn it on for the team,
+update that check. See the official
+[settings reference](https://code.claude.com/docs/en/settings-reference#permissions-blockwritesoutsideworkingdirectories).
+
 ## This template's default
 
 `.claude/settings.json` sets **no** `permissions.defaultMode`. Here is why:

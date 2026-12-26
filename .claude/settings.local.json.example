@@ -10,6 +10,10 @@
   "// PERMISSION_MODE": "Unset = built-in default (auto in the terminal on v2.1.284+, Manual under -p). Uncomment to pin Manual for yourself in this repo. Values: default (Manual; 'manual' also works on v2.1.200+) | acceptEdits | plan | dontAsk. 'auto' and 'bypassPermissions' are ignored in project files, including this one; set them in ~/.claude/settings.json or pass --permission-mode. See docs/permission-modes.md.",
   "permissions": {
     "// defaultMode": "default",
+
+    "// WRITE_BLOCK": "Opt in: remove the '// ' from the next key and Claude's Write, Edit and NotebookEdit tools refuse paths outside the project in every permission mode (v2.1.314+). It also removes Claude's worktree tools, so start background sessions with claude --bg --worktree. See docs/permission-modes.md.",
+    "// blockWritesOutsideWorkingDirectories": true,
+
     "allow": [
       "Bash(docker:*)",
       "Bash(kubectl:*)",
