@@ -117,7 +117,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash scripts/hooks/block-dangerous-bash.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/block-dangerous-bash.sh",
+            "onFailure": "block",
             "description": "Block destructive bash patterns"
           }
         ]

@@ -6,6 +6,12 @@
 #   0 = allow
 #   2 = block with message on stderr (surfaced to the model)
 #
+# Fails closed: if the command can't be read (no jq, bad payload), it blocks.
+# settings.json sets onFailure "block" (Claude Code v2.1.295+), so a crash,
+# a timeout or a missing script blocks too. Any exit code other than 0 or 2
+# counts as a failure, so end every allowed path with exit 0.
+# Recovery: docs/hooks-cookbook.md, "Fail closed or fail open".
+#
 # The matcher strips quoted string contents (single and double quotes) so
 # that descriptive text appearing inside a heredoc or a --body argument
 # does not trigger a block. Each pattern requires a shell command boundary
@@ -17,10 +23,14 @@ set -u
 payload="$(cat)"
 
 if ! command -v jq >/dev/null 2>&1; then
-  exit 0
+  echo "BLOCKED by block-dangerous-bash hook: jq is not installed, so the command can't be checked. Ask the user to install jq." >&2
+  exit 2
 fi
 
-cmd="$(printf '%s' "$payload" | jq -r '.tool_input.command // empty' 2>/dev/null)"
+if ! cmd="$(printf '%s' "$payload" | jq -r '.tool_input.command // empty' 2>/dev/null)"; then
+  echo "BLOCKED by block-dangerous-bash hook: could not parse the hook payload." >&2
+  exit 2
+fi
 [ -z "$cmd" ] && exit 0
 
 # Normalize $cmd before matching, in this order:

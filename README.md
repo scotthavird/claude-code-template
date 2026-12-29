@@ -197,7 +197,7 @@ Instructions for the skill...
 - Permission rules deny `Read(.env)`, `Read(./secrets/**)`, `Bash(rm -rf:*)`, `Bash(sudo:*)`, and pipe-to-shell patterns by default.
 - `Read` rules don't cover MCP tools, so matching [parameter rules](docs/permission-modes.md#deny-rules-for-mcp-tools) keep the `filesystem` MCP server away from `.env*` and `secrets/` too. They need Claude Code v2.1.352 or later; older versions ignore them.
 - Optional: [block writes outside the project](docs/permission-modes.md#block-writes-outside-the-project-opt-in) for Claude's file tools (v2.1.314 or later). It's off by default because it limits background agents. Plugin installs don't include the setting or its example, so add it to your own settings.
-- The PreToolUse hook `block-dangerous-bash.sh` provides a second layer.
+- The PreToolUse hook `block-dangerous-bash.sh` provides a second layer. It fails closed on Claude Code v2.1.295 or later: if the guard crashes, times out or is missing, the command is blocked. It needs `jq`. See [how to recover](docs/hooks-cookbook.md#fail-closed-or-fail-open) if it ever blocks everything.
 - The devcontainer firewall restricts egress to a fixed allowlist.
 
 ## Learn more
