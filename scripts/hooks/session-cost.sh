@@ -38,11 +38,15 @@ context="$(printf '%s' "$payload" | jq -r '
 [ -n "$model" ] && printf ' · %s' "$model" >&2
 [ -n "$context" ] && printf ' · %s context' "$context" >&2
 
-# Per-tool timing breakdown using duration_ms from PostToolUse log.
+# Per-tool timing for this session, from the entries log-hook-event.sh writes
+# (the hook payload is under full_input).
 posttool_log="logs/PostToolUse-events.jsonl"
 if [ -f "$posttool_log" ]; then
-  top="$(jq -rs '
-      [.[] | select(.duration_ms != null) | {tool: .tool_name, ms: .duration_ms}]
+  session="$(printf '%s' "$payload" | jq -r '.session_id // empty' 2>/dev/null)"
+  top="$(jq -rn --arg session "$session" '
+      [inputs | .full_input
+        | select(.duration_ms != null and .session_id == $session)
+        | {tool: .tool_name, ms: .duration_ms}]
       | group_by(.tool)
       | map({tool: .[0].tool, total_ms: (map(.ms) | add), count: length})
       | sort_by(-.total_ms)

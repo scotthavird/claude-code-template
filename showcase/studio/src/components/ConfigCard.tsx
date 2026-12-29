@@ -49,7 +49,6 @@ export const ConfigCard: React.FC<{
   fps: number;
   fontSize?: number;
   width: number;
-  typeOn?: boolean;
 }> = ({
   file,
   lang,
@@ -59,7 +58,6 @@ export const ConfigCard: React.FC<{
   fps,
   fontSize = 28,
   width,
-  typeOn = true,
 }) => {
   const lines = code.replace(/\n$/, "").split("\n");
   const lh = fontSize * 1.55;
@@ -126,13 +124,11 @@ export const ConfigCard: React.FC<{
       >
         {lines.map((ln, i) => {
           const at = 6 + i * 3;
-          const p = typeOn
-            ? interpolate(frame, [at, at + 6], [0, 1], {
-                extrapolateLeft: "clamp",
-                extrapolateRight: "clamp",
-                easing: motion.ease,
-              })
-            : 1;
+          const p = interpolate(frame, [at, at + 6], [0, 1], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+            easing: motion.ease,
+          });
           const hl = highlight.includes(i + 1);
           const sweepStart =
             6 + lines.length * 3 + 6 + highlight.indexOf(i + 1) * 6;

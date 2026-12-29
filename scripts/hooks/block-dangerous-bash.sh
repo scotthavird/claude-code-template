@@ -45,10 +45,14 @@ fi
 # through. This is fine — the hook is a safety net, not the primary
 # defense. Primary defense is the permissions deny list in settings.json.
 no_comments="$(printf '%s' "$cmd" | sed -E 's/(^|[[:space:]])#.*$//')"
-flat="$(printf '%s' "$no_comments" | tr '\n' ' ')"
-check="$(printf '%s' "$flat" \
+# `lines` keeps the newlines outside quotes, for rules that must not match
+# across two commands.
+lines="$(printf '%s' "$no_comments" | tr '\n' '\001' \
   | sed -e "s/'[^']*'//g" \
-  | sed -e 's/"[^"]*"//g')"
+  | sed -e 's/"[^"]*"//g' \
+  | sed -e $'s/\\\\\001/ /g' \
+  | tr '\001' '\n')"
+check="$(printf '%s' "$lines" | tr '\n' ' ')"
 
 block() {
   echo "BLOCKED by block-dangerous-bash hook: $1" >&2
@@ -59,7 +63,10 @@ block() {
 # Command boundary: start of string, or after ; && || | (
 boundary='(^|[[:space:]]*(;|&&|\|\||\||\()[[:space:]]*)'
 
-if printf '%s' "$check" | grep -qE "${boundary}rm[[:space:]]+-rf?[[:space:]]+(/|~|\\\$HOME)([[:space:]]|\$|[^a-zA-Z0-9/_.-])"; then
+# Any spelling of a recursive rm: -r, -fr, -Rf, "-r -f", --recursive.
+flag='([[:space:]]+-[^[:space:]]+)*'
+recursive='[[:space:]]+(-[a-zA-Z]*[rR][a-zA-Z]*|--recursive)'
+if printf '%s' "$check" | grep -qE "${boundary}(sudo[[:space:]]+)?rm${flag}${recursive}${flag}[[:space:]]+(/|~|\\\$HOME)([[:space:]]|\$|[^a-zA-Z0-9/_.-])"; then
   block "destructive recursive remove on root/home"
 fi
 
@@ -83,7 +90,12 @@ if printf '%s' "$check" | grep -qE "(curl|wget)[[:space:]]+[^|]*\|[[:space:]]*(s
   block "pipe-to-shell from network"
 fi
 
-if printf '%s' "$check" | grep -qE "git[[:space:]]+push[[:space:]]+(--force|-f)([[:space:]]|\$).*\b(main|master)\b"; then
+# One `git push` command at a time: a force flag (or +refspec) anywhere in it,
+# and main/master as the branch being pushed to.
+pushes="$(printf '%s\n' "$lines" | grep -oE 'git[[:space:]]+push[[:space:]][^;&|)]*')"
+to_main='([^[:space:]]*:)?(refs/heads/)?(main|master)([[:space:]]|$)'
+if printf '%s\n' "$pushes" | grep -E "[[:space:]](--force|-[a-zA-Z]*f[a-zA-Z]*)([[:space:]]|\$)" | grep -qE "[[:space:]]\+?${to_main}" \
+  || printf '%s\n' "$pushes" | grep -qE "[[:space:]]\+${to_main}"; then
   block "force-push to main/master"
 fi
 

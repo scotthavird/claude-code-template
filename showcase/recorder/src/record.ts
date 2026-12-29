@@ -65,10 +65,6 @@ export async function record(
   spec: FeatureSpec,
   o: RecordOptions,
 ): Promise<{ best: TakeReport | null; reports: TakeReport[]; spend: number }> {
-  if (spec.recorder.engine !== "pty")
-    throw new Error(
-      `recorder.engine=${spec.recorder.engine} is not implemented yet (see recorder/src/vhs.ts)`,
-    );
   if (spec.recorder.budgetUsd > 2)
     throw new Error("budgetUsd above $2 is refused");
   const auth = resolveAuth(o.auth);
@@ -114,6 +110,7 @@ export async function record(
       env: sb.env,
       cols: spec.recorder.size.cols,
       rows: spec.recorder.size.rows,
+      mayExit: spec.recorder.mode === "headless",
       seed: [...spec.slug].reduce((a, c) => a * 31 + c.charCodeAt(0), 7),
       maxSeconds: Math.max(120, spec.recorder.takes.targetSeconds * 6),
       log: (m) => console.log(m),

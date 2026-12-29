@@ -13,9 +13,7 @@ import type { Step } from "../../schema/feature.js";
 import { CastWriter } from "./cast.js";
 
 const require = createRequire(import.meta.url);
-// eslint-disable-next-line @typescript-eslint/no-require-imports
 const pty = require("node-pty") as typeof import("node-pty");
-// eslint-disable-next-line @typescript-eslint/no-require-imports
 const { Terminal } =
   require("@xterm/headless") as typeof import("@xterm/headless");
 
@@ -75,24 +73,23 @@ export interface RunOptions {
   /** Called every second; return a string to abort the take (e.g. budget exceeded). */
   watchdog?: () => string | null;
   maxSeconds?: number;
+  /** Headless `claude -p` exits when it is done: a clean exit may precede later steps. */
+  mayExit?: boolean;
   log?: (msg: string) => void;
 }
 
 export interface RunResult {
-  ok: boolean;
   failures: string[];
   writer: CastWriter;
   /** Full rendered buffer text at the end (scrollback + screen). */
   finalText: string;
   /** All output with escape codes stripped, for absent: checks. */
   plainOutput: string;
-  aborted?: string;
 }
 
 const sleep = (s: number) => new Promise((r) => setTimeout(r, s * 1000));
 
 export function stripAnsi(s: string): string {
-  // eslint-disable-next-line no-control-regex
   return s.replace(
     /\x1b\[[0-9;?<>=]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(\x07|\x1b\\)|\x1b[PX^_][^\x1b]*\x1b\\|\x1b[@-Z\\-_]/g,
     "",
@@ -121,6 +118,7 @@ export async function runScenario(
   let lastChange = writer.now();
   let raw = "";
   let exited = false;
+  let exitCode = 0;
 
   const child = pty.spawn(o.command, o.args, {
     name: "xterm-256color",
@@ -139,8 +137,9 @@ export async function runScenario(
   term.onData((d) => {
     if (!exited) child.write(d);
   });
-  child.onExit(() => {
+  child.onExit((e) => {
     exited = true;
+    exitCode = e.exitCode;
   });
 
   const screenText = () => {
@@ -181,13 +180,23 @@ export async function runScenario(
 
   const rand = mulberry32(o.seed);
   const send = (s: string) => {
+    if (exited) return;
     writer.input(s);
     child.write(s);
   };
 
   try {
     for (const step of steps) {
-      if (aborted || exited) break;
+      if (aborted) break;
+      if (exited) {
+        const input = "type" in step || "key" in step;
+        if (!o.mayExit || exitCode !== 0 || input) {
+          failures.push(
+            `${o.command} exited (code ${exitCode}) before step ${JSON.stringify(step)}`,
+          );
+          break;
+        }
+      }
       if ("marker" in step) {
         writer.marker(step.marker);
         log(`  [${writer.now().toFixed(2)}s] marker ${step.marker}`);
@@ -210,20 +219,23 @@ export async function runScenario(
         const re = new RegExp(step.wait, "m");
         const until = writer.now() + (step.timeout ?? 60);
         let hit = false;
-        while (writer.now() < until && !aborted && !exited) {
+        for (;;) {
           await flush();
           if (re.test(screenText())) {
             hit = true;
             break;
           }
+          if (writer.now() >= until || aborted || exited) break;
           await sleep(0.05);
         }
         if (!hit) {
           failures.push(
-            `wait /${step.wait}/ timed out after ${step.timeout ?? 60}s`,
+            exited
+              ? `${o.command} exited (code ${exitCode}) during wait /${step.wait}/`
+              : `wait /${step.wait}/ timed out after ${step.timeout ?? 60}s`,
           );
           log(
-            `  ! wait timed out: /${step.wait}/\n----- screen -----\n${visibleText()}\n------------------`,
+            `  ! wait failed: /${step.wait}/\n----- screen -----\n${visibleText()}\n------------------`,
           );
           break;
         }
@@ -274,11 +286,9 @@ export async function runScenario(
   if (aborted) failures.push(`aborted: ${aborted}`);
   term.dispose();
   return {
-    ok: failures.length === 0,
     failures,
     writer,
     finalText,
     plainOutput: stripAnsi(raw),
-    aborted,
   };
 }

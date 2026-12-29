@@ -7,7 +7,13 @@ Requires ANTHROPIC_API_KEY in the environment. Run with:
 import asyncio
 import sys
 
-from claude_agent_sdk import ClaudeAgentOptions, query
+from claude_agent_sdk import (
+    AssistantMessage,
+    ClaudeAgentOptions,
+    ResultMessage,
+    TextBlock,
+    query,
+)
 
 
 async def main() -> None:
@@ -24,15 +30,14 @@ async def main() -> None:
 
     async for message in query(prompt=prompt, options=options):
         # Stream assistant text as it arrives.
-        msg_type = getattr(message, "type", None)
-        if msg_type == "assistant":
-            for block in message.message.content:
-                if getattr(block, "type", None) == "text":
+        if isinstance(message, AssistantMessage):
+            for block in message.content:
+                if isinstance(block, TextBlock):
                     print(block.text, end="", flush=True)
-        elif msg_type == "result":
+        elif isinstance(message, ResultMessage):
             print(
                 f"\n\n— done. turns={message.num_turns} "
-                f"cost=${message.total_cost_usd:.4f}"
+                f"cost=${message.total_cost_usd or 0:.4f}"
             )
 
 

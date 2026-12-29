@@ -74,7 +74,6 @@ function page(
   film: FilmData,
   assets: {
     gif: boolean;
-    poster: boolean;
     manifest: { file: string; bytes: number }[];
   },
 ): string {
@@ -195,7 +194,7 @@ function main() {
       : [];
     fs.writeFileSync(
       path.join(DOCS, `${slug}.md`),
-      page(film, { gif, poster, manifest }),
+      page(film, { gif, manifest }),
     );
     console.log(
       `wrote docs/features/${slug}.md (+ ${[gif && "loop.gif", poster && "poster.png"].filter(Boolean).join(", ")})`,

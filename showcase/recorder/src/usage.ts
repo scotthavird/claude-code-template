@@ -65,14 +65,11 @@ function findTranscripts(home: string, sessionId: string): string[] {
 
 export interface SpendReport {
   usd: number;
-  messages: number;
-  models: string[];
 }
 
 /** Every assistant message in the sandbox's transcripts, deduplicated by message id. */
 export function measureSpend(home: string, sessionId: string): SpendReport {
   const seen = new Map<string, number>();
-  const models = new Set<string>();
   for (const file of findTranscripts(home, sessionId)) {
     let text = "";
     try {
@@ -88,7 +85,6 @@ export function measureSpend(home: string, sessionId: string): SpendReport {
         };
         const m = j.message;
         if (!m?.usage || !m.model) continue;
-        models.add(m.model);
         // streaming writes the same message id several times; the last write carries the final usage
         seen.set(m.id ?? `${file}:${seen.size}`, priceUsage(m.model, m.usage));
       } catch {
@@ -98,5 +94,5 @@ export function measureSpend(home: string, sessionId: string): SpendReport {
   }
   let usd = 0;
   for (const v of seen.values()) usd += v;
-  return { usd, messages: seen.size, models: [...models] };
+  return { usd };
 }

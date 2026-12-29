@@ -95,8 +95,7 @@
             "engine": {
               "type": "string",
               "enum": [
-                "pty",
-                "vhs"
+                "pty"
               ],
               "default": "pty"
             },

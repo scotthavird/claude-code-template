@@ -22,7 +22,7 @@ Full reference: [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/o
   loop as an async iterable.
 - **Options** — `cwd`, `permissionMode`, `model`, `maxTurns`, `tools`,
   `mcpServers`, `allowedTools`, `disallowedTools`.
-- **Custom tools** — JSON Schema + handler. See
+- **Custom tools** — Zod schema + handler, served through `createSdkMcpServer`. See
   [`sdk/custom-tool-example.ts`](../sdk/custom-tool-example.ts).
 - **Hooks** — same lifecycle events as the CLI, intercepted in your
   process. See [SDK hooks](https://code.claude.com/docs/en/agent-sdk/hooks).

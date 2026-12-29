@@ -15,6 +15,7 @@
     "still": "tsx studio/render.ts --stills",
     "docs": "tsx docs-gen/src/index.ts",
     "build": "tsx recorder/src/cli.ts build",
+    "test": "tsx --test recorder/src/pty.test.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "doctor": "tsx recorder/src/cli.ts doctor",
     "screen": "tsx recorder/src/cli.ts screen",

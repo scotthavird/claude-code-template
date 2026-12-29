@@ -15,7 +15,7 @@ problem:
   - "TODO: beat one."
   - "TODO: beat two."
   - "TODO: the turn: what fixes it."
-before: [] # optional lines for the Problem scene's "before" terminal
+before: [] # optional lines for the Problem scene's "before" terminal; empty hides it
 
 recorder:
   engine: pty
@@ -71,12 +71,12 @@ enable:
       "TODO": true
     }
   highlight: [2]
-  install: claude plugin install claude-code-template@scotthavird
+  install: claude plugin install dev-starter-kit@scotthavird-marketplace
   caption: "TODO: how it is turned on"
 
 cta:
   line: "TODO: the payoff line"
-  command: claude plugin install claude-code-template@scotthavird
+  command: claude plugin install dev-starter-kit@scotthavird-marketplace
   url: github.com/scotthavird/claude-code-template
 
 docs:
