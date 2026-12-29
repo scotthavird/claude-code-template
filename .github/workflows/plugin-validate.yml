@@ -47,6 +47,11 @@ jobs:
       - name: Check the opt-in write block
         run: bash scripts/test-write-boundary.sh
 
+      - name: Check that the dangerous-bash guard fails closed
+        run: |
+          bash scripts/test-hook-fail-closed.sh
+          bash scripts/hooks/test-block-dangerous-bash.sh
+
       - name: Set up Node
         uses: actions/setup-node@v4
         with:

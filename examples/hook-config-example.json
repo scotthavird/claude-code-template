@@ -39,7 +39,8 @@
             "hooks": [
               {
                 "type": "command",
-                "command": "bash scripts/hooks/block-dangerous-bash.sh"
+                "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/block-dangerous-bash.sh",
+                "onFailure": "block"
               }
             ]
           }
@@ -87,6 +88,7 @@
     "Matchers are tool names: Bash, Edit, Write, MultiEdit, Read, Grep, Glob, mcp__<server>__<tool>. Combine with | (e.g. Edit|Write).",
     "`if` goes on the hook handler, not the matcher group, and takes one permission rule such as Bash(git push *).",
     "To require approval for a command, use permissions.ask rather than a hook; ask rules prompt even in auto mode.",
+    "`onFailure`: \"block\" (v2.1.295+) stops the action when the hook itself fails. Use it for guards only, and give the script an absolute path with $CLAUDE_PROJECT_DIR.",
     "Use .claude/settings.local.json for personal or environment-specific hooks.",
     "Test hooks before relying on them: scripts/hooks/test-block-dangerous-bash.sh shows one way."
   ]

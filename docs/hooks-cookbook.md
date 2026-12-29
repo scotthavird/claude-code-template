@@ -6,7 +6,8 @@ via exit code:
 
 - `0` — allow / continue normally
 - `2` — block; stderr is surfaced to the model
-- anything else — advisory, logged
+- anything else — the hook failed. The action goes ahead, unless the hook
+  sets [`onFailure: "block"`](#fail-closed-or-fail-open)
 
 See the [official hooks reference](https://code.claude.com/docs/en/hooks).
 
@@ -38,6 +39,7 @@ Ruff / gofmt / rustfmt based on file extension.
 See [`scripts/hooks/block-dangerous-bash.sh`](../scripts/hooks/block-dangerous-bash.sh).
 Wired to `PreToolUse` with matcher `Bash`. Returns exit 2 for patterns
 like `rm -rf /`, force-push to main, pipe-to-shell from the internet.
+It [fails closed](#fail-closed-or-fail-open), and it needs `jq`.
 
 ### 3. Inject project context at session start
 
@@ -196,6 +198,52 @@ Hooks can invoke MCP tools directly without spawning a subprocess:
 }
 ```
 
+## Fail closed or fail open
+
+By default, a hook that crashes, times out or can't start lets the action
+through. On v2.1.295 or later, `onFailure: "block"` stops the action
+instead. Older versions don't have this protection.
+
+```json
+{
+  "type": "command",
+  "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/block-dangerous-bash.sh",
+  "onFailure": "block"
+}
+```
+
+- **Fail closed for security guards.** If the check didn't run, the answer
+  is no. In this template that's only `block-dangerous-bash.sh`.
+- **Fail open for convenience hooks**: formatting, context, notifications,
+  cost, logging. A broken formatter shouldn't stop your work.
+
+Before you add it to your own guard:
+
+- **Use `$CLAUDE_PROJECT_DIR` in the path.** Hooks run in the session's
+  current folder. With a relative path, one `cd` into a subfolder means the
+  script isn't found, and every Bash call after that is blocked, including
+  the `cd` back.
+- **End allowed paths with `exit 0`.** Any code other than 0 or 2 counts as
+  a failure, so a script that ends on a `grep` with no match (exit 1) would
+  block.
+- It has no effect on `Stop`, `SubagentStop`, `TaskCompleted` and
+  `TeammateIdle` hooks, or on hooks with `async` or `asyncRewake`.
+
+### If a broken guard blocks Bash
+
+The error names the hook and says `failed; blocking because onFailure is
+"block"`, or `timed out` in place of `failed`. Edit and Write still work,
+so you or Claude can fix it without Bash:
+
+1. Fix the script it names. If the message says `jq` is missing, install it
+   from your own terminal.
+2. Or remove the `"onFailure": "block"` line from `.claude/settings.json`
+   until the script is fixed. The guard then lets commands through whenever
+   it fails.
+
+Tests: `bash scripts/test-hook-fail-closed.sh` and
+`bash scripts/hooks/test-block-dangerous-bash.sh`.
+
 ## Behavior changes since v2.1.122
 
 These changes can alter what existing hooks do without any edit on your
@@ -265,5 +313,5 @@ All hook payloads share these fields:
   Long-running work should use `async: true` or detach.
 - Hooks run with the user's environment and full file access. Treat them
   like any other code in your repo.
-- If `jq` is missing, fail open (`exit 0`) — don't block legit tool calls
-  over a parse error.
+- If `jq` is missing, a convenience hook should fail open (`exit 0`). A
+  security guard should block (`exit 2`) and say why.
