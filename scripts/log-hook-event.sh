@@ -6,8 +6,9 @@
 # Get the current timestamp
 TIMESTAMP=$(date -u +"%Y-%m-%dT%H:%M:%S.%3NZ")
 
-# Create logs directory if it doesn't exist
-mkdir -p logs
+# Hooks run in the session's current folder, so anchor the logs to the project.
+LOG_DIR="${CLAUDE_PROJECT_DIR:-.}/logs"
+mkdir -p "$LOG_DIR"
 
 # Read the hook input from stdin
 HOOK_INPUT=$(cat)
@@ -34,11 +35,11 @@ LOG_ENTRY=$(jq -n \
 
 # Log to both daily file and general events file
 DATE=$(date +"%Y-%m-%d")
-echo "$LOG_ENTRY" >> "logs/hooks-${DATE}.jsonl"
-echo "$LOG_ENTRY" >> "logs/all-hooks.jsonl"
+echo "$LOG_ENTRY" >> "$LOG_DIR/hooks-${DATE}.jsonl"
+echo "$LOG_ENTRY" >> "$LOG_DIR/all-hooks.jsonl"
 
 # Also log to event-specific file for easier filtering
-echo "$LOG_ENTRY" >> "logs/${EVENT_TYPE,,}-events.jsonl"
+echo "$LOG_ENTRY" >> "$LOG_DIR/${EVENT_TYPE,,}-events.jsonl"
 
 # Output success message (optional, can be removed for cleaner logs)
 echo "Logged $EVENT_TYPE event for tool $TOOL_NAME at $TIMESTAMP" >&2

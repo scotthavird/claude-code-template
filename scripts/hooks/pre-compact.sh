@@ -20,12 +20,14 @@ if ! command -v jq >/dev/null 2>&1; then
   exit 0
 fi
 
-mkdir -p .claude/checkpoints
+# Hooks run in the session's current folder, so anchor the path to the project.
+checkpoint_dir="${CLAUDE_PROJECT_DIR:-.}/.claude/checkpoints"
+mkdir -p "$checkpoint_dir"
 
 # Pull useful context from the payload to drop a checkpoint.
 session_id="$(printf '%s' "$payload" | jq -r '.session_id // "unknown"')"
 ts="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-checkpoint=".claude/checkpoints/pre-compact-${ts}-${session_id:0:8}.md"
+checkpoint="$checkpoint_dir/pre-compact-${ts}-${session_id:0:8}.md"
 
 # Best-effort git context for the checkpoint.
 branch="$(git branch --show-current 2>/dev/null || echo unknown)"

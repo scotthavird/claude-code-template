@@ -19,6 +19,10 @@ file="$(printf '%s' "$payload" | jq -r '.tool_input.file_path // .tool_input.pat
 [ -z "$file" ] && exit 0
 [ ! -f "$file" ] && exit 0
 
+# Hooks run in the session's current folder. After a cd into a subfolder, go
+# back to the project root, where package.json usually is.
+[ -f package.json ] || cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
+
 case "$file" in
   *.ts|*.tsx|*.js|*.jsx|*.json|*.md|*.mdx|*.css|*.scss|*.html|*.yaml|*.yml)
     if command -v npx >/dev/null 2>&1 && [ -f package.json ]; then

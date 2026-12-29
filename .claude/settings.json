@@ -71,7 +71,7 @@
 
   "statusLine": {
     "type": "command",
-    "command": ".claude/statusline/statusline.sh",
+    "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/statusline/statusline.sh",
     "refreshInterval": 5
   },
 
@@ -89,12 +89,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash scripts/log-hook-event.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/log-hook-event.sh",
             "description": "Log session start for analysis"
           },
           {
             "type": "command",
-            "command": "bash scripts/hooks/inject-context.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/inject-context.sh",
             "description": "Inject project context (branch, recent commits)"
           }
         ]
@@ -107,7 +107,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash scripts/log-hook-event.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/log-hook-event.sh",
             "description": "Log PreToolUse events"
           }
         ]
@@ -131,7 +131,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash scripts/log-hook-event.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/log-hook-event.sh",
             "description": "Log PostToolUse events (now includes duration_ms)"
           }
         ]
@@ -141,7 +141,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash scripts/hooks/format-on-save.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/format-on-save.sh",
             "description": "Run formatter on edited files"
           }
         ]
@@ -151,7 +151,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash scripts/hooks/redact-secrets.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/redact-secrets.sh",
             "description": "Redact secret-shaped strings from tool output before the model sees it"
           }
         ]
@@ -164,7 +164,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash scripts/hooks/pre-compact.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/pre-compact.sh",
             "description": "Save a checkpoint before compaction drops context"
           }
         ]
@@ -177,7 +177,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash scripts/log-hook-event.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/log-hook-event.sh",
             "description": "Log user prompts"
           }
         ]
@@ -190,7 +190,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash scripts/log-hook-event.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/log-hook-event.sh",
             "description": "Log notifications"
           }
         ]
@@ -200,7 +200,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash scripts/hooks/notify-agent.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/notify-agent.sh",
             "description": "Desktop ping via terminalSequence (OSC 9/777) or osascript/notify-send when a session or background agent needs you or finishes"
           }
         ]
@@ -213,12 +213,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash scripts/log-hook-event.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/log-hook-event.sh",
             "description": "Log session end"
           },
           {
             "type": "command",
-            "command": "bash scripts/hooks/session-cost.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/session-cost.sh",
             "description": "Surface session cost summary plus per-tool timing"
           }
         ]

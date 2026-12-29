@@ -39,7 +39,7 @@ context="$(printf '%s' "$payload" | jq -r '
 [ -n "$context" ] && printf ' · %s context' "$context" >&2
 
 # Per-tool timing breakdown using duration_ms from PostToolUse log.
-posttool_log="logs/PostToolUse-events.jsonl"
+posttool_log="${CLAUDE_PROJECT_DIR:-.}/logs/PostToolUse-events.jsonl"
 if [ -f "$posttool_log" ]; then
   top="$(jq -rs '
       [.[] | select(.duration_ms != null) | {tool: .tool_name, ms: .duration_ms}]

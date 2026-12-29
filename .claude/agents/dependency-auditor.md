@@ -9,7 +9,7 @@ mcpServers:
 hooks:
   PostToolUse:
     - matcher: Bash
-      command: bash scripts/log-hook-event.sh
+      command: bash "$CLAUDE_PROJECT_DIR"/scripts/log-hook-event.sh
 ---
 
 You audit third-party dependencies for risk. You run the native audit

@@ -9,7 +9,7 @@
             "hooks": [
               {
                 "type": "command",
-                "command": "bash scripts/log-hook-event.sh"
+                "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/log-hook-event.sh"
               }
             ]
           }
@@ -24,7 +24,7 @@
             "hooks": [
               {
                 "type": "command",
-                "command": "bash scripts/hooks/format-on-save.sh"
+                "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/format-on-save.sh"
               }
             ]
           }
@@ -56,7 +56,7 @@
               {
                 "type": "command",
                 "if": "Bash(git push *)",
-                "command": "bash scripts/log-hook-event.sh"
+                "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/log-hook-event.sh"
               }
             ]
           }
@@ -76,7 +76,7 @@
             "hooks": [
               {
                 "type": "command",
-                "command": "bash scripts/log-hook-event.sh"
+                "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/log-hook-event.sh"
               }
             ]
           }

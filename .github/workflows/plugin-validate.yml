@@ -52,6 +52,9 @@ jobs:
           bash scripts/test-hook-fail-closed.sh
           bash scripts/hooks/test-block-dangerous-bash.sh
 
+      - name: Check that hooks still run after a cd
+        run: bash scripts/test-hooks-after-cd.sh
+
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
