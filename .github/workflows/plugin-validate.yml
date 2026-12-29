@@ -52,6 +52,11 @@ jobs:
           bash scripts/test-hook-fail-closed.sh
           bash scripts/hooks/test-block-dangerous-bash.sh
 
+      - name: Test the event logger and session cost hooks
+        run: |
+          bash scripts/hooks/test-log-hook-event.sh
+          bash scripts/hooks/test-session-cost.sh
+
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
