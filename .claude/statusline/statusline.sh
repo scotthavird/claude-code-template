@@ -27,7 +27,9 @@ fi
 branch=""
 dirty=""
 if git -C "$cwd" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  branch="$(git -C "$cwd" branch --show-current 2>/dev/null || echo detached)"
+  branch="$(git -C "$cwd" branch --show-current 2>/dev/null || true)"
+  # Empty on a detached HEAD.
+  branch="${branch:-detached}"
   if ! git -C "$cwd" diff --quiet 2>/dev/null || ! git -C "$cwd" diff --cached --quiet 2>/dev/null; then
     dirty="*"
   fi

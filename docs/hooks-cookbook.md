@@ -73,8 +73,9 @@ adds to the context. Tests: `bash scripts/hooks/test-inject-context.sh`.
 See [`scripts/hooks/session-cost.sh`](../scripts/hooks/session-cost.sh).
 Wired to `Stop`. Reads `cost.total_cost_usd` and `num_turns` from stdin,
 prints a one-liner to stderr. As of v2.1.121, `PostToolUse` payloads
-include `duration_ms`; the script now tails `logs/PostToolUse-events.jsonl`
-to add a "top tools by time" breakdown.
+include `duration_ms`; the script reads the current session's entries in
+`logs/PostToolUse-events.jsonl` (written by `scripts/log-hook-event.sh`) to
+add a "top tools by time" breakdown.
 
 On v2.1.345 or later, `Stop` hooks also receive `model` and
 `context_window.context_window_size`, and the script adds both after the

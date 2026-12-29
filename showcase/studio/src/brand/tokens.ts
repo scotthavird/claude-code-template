@@ -9,38 +9,15 @@ const t = theme.colors;
 
 export const color = {
   bg: "#141413", // near-black canvas
-  bgDeep: "#0E0E0D",
   bgRaised: "#1F1E1D", // terminal window
-  bgRaised2: "#2A2927",
   ink: "#F5F4EE", // primary text
   inkMuted: "#A8A49A",
   inkFaint: t.secondary, // #73726c
-  muted: t.muted, // #91908a
   clay: t.accent, // #d97757 primary accent: highlights, CTA
-  clayDeep: t.accentMuted, // #c6613f
-  clayGlow: "rgba(217,119,87,.35)",
-  claySoft: "rgba(217,119,87,.10)",
-  sage: "#7FA37A", // success / "after" (softened theme.success)
   rust: "#C8553D", // problem / "before" (softened theme.error)
-  sky: "#6A9BCC", // info callouts (softened theme.info)
-  success: t.success,
-  error: t.error,
-  info: t.info,
   grid: "rgba(245,244,238,.055)",
   hairline: "rgba(245,244,238,.10)",
 } as const;
-
-export const type = {
-  scale: {
-    hero: 112,
-    h1: 76,
-    h2: 46,
-    body: 30,
-    mono: 22,
-    caption: 34,
-    eyebrow: 22,
-  },
-};
 
 export const motion = {
   enter: { damping: 200, mass: 0.6 }, // no overshoot

@@ -138,7 +138,7 @@ async function main() {
           frame: Math.min(fr.f, composition.durationInFrames - 1),
           output: file,
           imageFormat: "png",
-          scale: tg.tag === "hero" || tg.tag === "loop" ? 0.5 : 0.5,
+          scale: 0.5,
         });
         console.log(`  still ${path.relative(SHOWCASE, file)}`);
       }

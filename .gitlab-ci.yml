@@ -23,5 +23,5 @@ claude-review:
       # Post as MR note via the GitLab API.
       curl -sS --request POST \
         --header "PRIVATE-TOKEN: $GITLAB_API_TOKEN" \
-        --form "body=$(cat /tmp/review.md)" \
+        --data-urlencode "body@/tmp/review.md" \
         "$CI_API_V4_URL/projects/$CI_PROJECT_ID/merge_requests/$CI_MERGE_REQUEST_IID/notes"

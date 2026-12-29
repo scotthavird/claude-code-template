@@ -138,7 +138,6 @@ export function placeCard(
   avoid: Box[],
   frameW: number,
   frameH: number,
-  prefer: "below" | "above" | "right",
   rowH: number,
   safeBottom: number,
   win?: WindowFrame,
@@ -162,10 +161,10 @@ export function placeCard(
     side: "above" as Side,
   });
   const ks = [0, 1, 2, 3, 4];
-  const cands: { x: number; y: number; side: Side }[] =
-    prefer === "above"
-      ? [...ks.flatMap((k) => [above(k), below(k)]), right]
-      : [right, ...ks.flatMap((k) => [below(k), above(k)])];
+  const cands: { x: number; y: number; side: Side }[] = [
+    right,
+    ...ks.flatMap((k) => [below(k), above(k)]),
+  ];
   if (win) {
     const gx = clampX(win.gutterX - 12);
     cands.push({
@@ -207,7 +206,6 @@ export const CalloutCard: React.FC<{
   frameW: number;
   frameH: number;
   fontSize?: number;
-  prefer?: "below" | "above" | "right";
   safeBottom?: number;
   avoid?: Box[];
   rowH?: number;
@@ -219,7 +217,6 @@ export const CalloutCard: React.FC<{
   frameW,
   frameH,
   fontSize = 32,
-  prefer = "below",
   safeBottom = 0,
   avoid = [],
   rowH = 30,
@@ -237,7 +234,6 @@ export const CalloutCard: React.FC<{
     avoid,
     frameW,
     frameH,
-    prefer,
     rowH,
     safeBottom,
     win,

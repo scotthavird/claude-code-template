@@ -17,6 +17,7 @@ import path from "node:path";
 import type { FeatureSpec } from "../../schema/feature.js";
 import {
   castAt,
+  frameAt,
   type Anchor,
   type FilmData,
   type Point,
@@ -28,7 +29,6 @@ import { castMarkers, readCast } from "./cast.js";
 import { STUDIO_PUBLIC, featureDir } from "./paths.js";
 
 const require = createRequire(import.meta.url);
-// eslint-disable-next-line @typescript-eslint/no-require-imports
 const { Terminal } =
   require("@xterm/headless") as typeof import("@xterm/headless");
 
@@ -261,17 +261,8 @@ export async function compile(spec: FeatureSpec): Promise<FilmData> {
   term.dispose();
 
   // Screen text at cast time c
-  const frameAt = (c: number) => {
-    let lo = 0;
-    let hi = frames.length - 1;
-    while (lo < hi) {
-      const mid = (lo + hi + 1) >> 1;
-      if (frames[mid].c <= c + 1e-6) lo = mid;
-      else hi = mid - 1;
-    }
-    return frames[lo];
-  };
-  const screenRows = (c: number) => frameAt(c).l.map((i) => texts[i]);
+  const screenRows = (c: number) =>
+    frameAt(frames, c).l.map((i) => texts[i]);
 
   // Leak check over every distinct line ever shown
   const leaks = texts.flatMap((t) =>

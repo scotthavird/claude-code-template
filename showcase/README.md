@@ -106,9 +106,17 @@ paths write the same keys, Content-Type and Cache-Control.
 
 ## Not built yet
 
-- **Replay proxy** (`recorder/src/proxy.ts` has the interface and the steps to add it).
+- **Replay proxy**, to re-record a scenario (e.g. after a TUI change) without paying again.
+  Re-renders don't need it. To add it:
+  1. Start an HTTP server on `127.0.0.1`. Record: forward to `https://api.anthropic.com` and tee
+     each SSE stream with chunk timings to `cassette/NNN.jsonl`. Replay: serve them in order,
+     keyed by (model, first tool name, ordinal within model).
+  2. In `record.ts`, start it before `createSandbox` and pass its URL as `ANTHROPIC_BASE_URL`.
+  3. Require `--auth api-key`: claude.ai OAuth logins don't go through a custom base URL.
+  4. Add `record --replay` to `cli.ts` (no credential needed, $0).
+  5. Scrub cassettes with `scripts/hooks/redact-secrets.sh` before committing them.
 - **CI** (`.github/workflows/showcase.yml`): replay-only render on PRs, `workflow_dispatch` live record
   (publishing is done, see above).
   Because renders already run from the committed `cast.cast`, CI can render without the proxy:
   `pnpm install && pnpm --dir showcase setup && pnpm --dir showcase build --slug <slug>`.
-- **VHS fallback recorder** (`recorder.engine: vhs`) and `/showcase-since`.
+- **VHS fallback recorder** (a second `recorder.engine`) and `/showcase-since`.

@@ -344,7 +344,6 @@ export const Demo: React.FC<{
                   frameW={width}
                   frameH={height}
                   fontSize={L.cardFont}
-                  prefer={it.c.kind === "highlight" ? "right" : "below"}
                   safeBottom={L.safeBottom}
                   avoid={avoid}
                   rowH={lh * s}

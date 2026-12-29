@@ -7,7 +7,7 @@ import { color } from "../brand/tokens";
 export const Background: React.FC<{
   focus?: [number, number];
   intensity?: number;
-  tone?: "clay" | "rust" | "sage";
+  tone?: "clay" | "rust";
   /** Freeze motion (GIF loops: static backgrounds compress far better). */
   still?: boolean;
 }> = ({ focus = [0.5, 0.45], intensity = 1, tone = "clay", still = false }) => {
@@ -20,12 +20,7 @@ export const Background: React.FC<{
   const gx = focus[0] * width + dx;
   const gy = focus[1] * height + dy;
   const cell = Math.round(Math.min(width, height) / 18);
-  const tint =
-    tone === "rust"
-      ? "200,85,61"
-      : tone === "sage"
-        ? "127,163,122"
-        : "217,119,87";
+  const tint = tone === "rust" ? "200,85,61" : "217,119,87";
   const r = Math.max(width, height);
   return (
     <AbsoluteFill style={{ background: color.bg, overflow: "hidden" }}>
