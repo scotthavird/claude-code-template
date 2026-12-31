@@ -126,5 +126,3 @@ export const Cta: React.FC<{ film: FilmData }> = ({ film }) => {
   );
 };
 
-/** Social opener: hook line, then the reveal, in one scene. */
-export { Hook } from "./Hook";

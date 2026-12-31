@@ -138,13 +138,13 @@ export const featureSchema = z
     name: z.string().max(40).optional(),
     hook: z.array(z.string().max(60)).min(1).max(2),
     problem: z.array(z.string().max(60)).min(2).max(3),
-    /** Lines for the Problem scene's small "before" terminal (the pain, shown literally). */
+    /** Lines for the Problem scene's small "before" terminal (the pain, shown literally). Empty: no terminal. */
     before: z.array(z.string().max(70)).max(5).default([]),
-    /** Window title of the Problem scene's "before" terminal (default "before: no hook"). */
+    /** Window title of the Problem scene's "before" terminal (default "before: no hook" for hooks, else "before"). */
     beforeTitle: z.string().max(40).optional(),
     recorder: z
       .object({
-        engine: z.enum(["pty", "vhs"]).default("pty"),
+        engine: z.enum(["pty"]).default("pty"),
         mode: z.enum(["interactive", "headless"]).default("interactive"),
         model: z.string().default("haiku"),
         permissionMode: z
@@ -311,4 +311,3 @@ export const featureSchema = z
   });
 
 export type FeatureSpec = z.infer<typeof featureSchema>;
-export type FeatureSpecInput = z.input<typeof featureSchema>;

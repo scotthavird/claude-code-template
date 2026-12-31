@@ -67,8 +67,6 @@ export const TerminalGrid: React.FC<{
   /** Cast seconds. */
   castTime: number;
   fontSize: number;
-  /** Rows whose text should glow (e.g. a highlighted match). */
-  dimOthers?: number;
 }> = ({ film, castTime, fontSize }) => {
   const snap = frameAt(film.frames, castTime);
   const cw = fontSize * CELL_W;

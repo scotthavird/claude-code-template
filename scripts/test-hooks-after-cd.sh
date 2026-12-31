@@ -39,7 +39,7 @@ mkdir -p "$SUB" "$PROJECT/.claude"
 cp -R "$REPO_ROOT/scripts" "$PROJECT/scripts"
 cp -R "$REPO_ROOT/.claude/statusline" "$PROJECT/.claude/statusline"
 
-PAYLOAD='{"session_id":"abcdef123456","tool_name":"Bash","tool_input":{"command":"git status"},"tool_response":{"stdout":"ok"}}'
+PAYLOAD='{"session_id":"abcdef123456","hook_event_name":"PostToolUse","duration_ms":5,"tool_name":"Bash","tool_input":{"command":"git status"},"tool_response":{"stdout":"ok"}}'
 
 run() { # command, payload; prints stdout and stderr
   (cd "$SUB" && printf '%s' "$2" |
@@ -73,7 +73,6 @@ if [ -z "$stray" ]; then ok 'nothing is written to the subfolder'; else
 fi
 
 # 4. session-cost.sh reads the log from the project root.
-printf '{"tool_name":"Bash","duration_ms":5}\n' >"$PROJECT/logs/PostToolUse-events.jsonl"
 out="$(run 'bash "$CLAUDE_PROJECT_DIR"/scripts/hooks/session-cost.sh' "$PAYLOAD")"
 case "$out" in
   *'top tools: Bash:5ms'*) ok 'session-cost.sh finds the log' ;;

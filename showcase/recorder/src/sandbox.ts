@@ -20,7 +20,6 @@ import { TEMPLATE_ROOT, featureDir } from "./paths.js";
 export interface Sandbox {
   root: string;
   home: string;
-  configDir: string;
   repo: string;
   env: Record<string, string>;
   args: string[];
@@ -234,5 +233,5 @@ export function createSandbox(
   if (spec.recorder.pluginDir) args.push("--plugin-dir", TEMPLATE_ROOT);
   args.push(...spec.recorder.args);
 
-  return { root, home, configDir, repo, env, args, sessionId };
+  return { root, home, repo, env, args, sessionId };
 }

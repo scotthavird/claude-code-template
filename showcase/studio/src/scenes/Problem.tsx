@@ -17,7 +17,7 @@ import { problemBeat } from "../lib/timeline";
 
 /** Secret-looking substrings in the "before" terminal turn rust. */
 const SECRETISH =
-  /(sk-[A-Za-z0-9_-]+…?|AKIA[0-9A-Z]+…?|ghp_[A-Za-z0-9]+…?|eyJ[\w.-]+…?|xox[a-z]-[\w-]+…?)/g;
+  /\b(sk-[A-Za-z0-9_-]+…?|AKIA[0-9A-Z]+…?|ghp_[A-Za-z0-9]+…?|eyJ[\w.-]+…?|xox[a-z]-[\w-]+…?)/g;
 
 const IS_SECRET = new RegExp(`^${SECRETISH.source}$`);
 
@@ -120,9 +120,7 @@ export const Problem: React.FC<{ film: FilmData }> = ({ film }) => {
     extrapolateRight: "clamp",
   });
   const termIn = spring({ frame, fps, config: motion.enter });
-  const lines = film.spec.before.length
-    ? film.spec.before
-    : ["⏺ Read(.env)", "  API_KEY=sk-live-…"];
+  const { before: lines, beforeTitle, category } = film.spec;
   const termW = (shape === "landscape" ? 860 : 940) * u;
 
   const beatList = (
@@ -186,22 +184,27 @@ export const Problem: React.FC<{ film: FilmData }> = ({ film }) => {
           padding: 60 * u,
         }}
       >
-        <div
-          style={{
-            position: "relative",
-            opacity: termIn,
-            transform: `translateY(${(1 - termIn) * 30}px)`,
-          }}
-        >
-          <BeforeTerminal
-            lines={lines}
-            title={film.spec.beforeTitle ?? "before: no hook"}
-            u={u}
-            width={termW}
-            danger={danger}
-            dim={dim}
-          />
-        </div>
+        {lines.length > 0 && (
+          <div
+            style={{
+              position: "relative",
+              opacity: termIn,
+              transform: `translateY(${(1 - termIn) * 30}px)`,
+            }}
+          >
+            <BeforeTerminal
+              lines={lines}
+              title={
+                beforeTitle ??
+                (category === "hooks" ? "before: no hook" : "before")
+              }
+              u={u}
+              width={termW}
+              danger={danger}
+              dim={dim}
+            />
+          </div>
+        )}
         {beatList}
       </AbsoluteFill>
     </AbsoluteFill>

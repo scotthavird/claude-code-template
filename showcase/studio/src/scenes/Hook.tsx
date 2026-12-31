@@ -18,16 +18,12 @@ export const StaggerLine: React.FC<{
   text: string;
   size: number;
   startFrame?: number;
-  weight?: number;
   maxWidth: number;
-  align?: "center" | "left";
 }> = ({
   text,
   size,
   startFrame = 0,
-  weight = 800,
   maxWidth,
-  align = "center",
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -41,12 +37,12 @@ export const StaggerLine: React.FC<{
       style={{
         display: "flex",
         flexWrap: "wrap",
-        justifyContent: align === "center" ? "center" : "flex-start",
+        justifyContent: "center",
         columnGap: size * 0.26,
         rowGap: size * 0.06,
         maxWidth: boxW,
         fontFamily: fonts.display,
-        fontWeight: weight,
+        fontWeight: 800,
         fontSize: size,
         lineHeight: 1.04,
         letterSpacing: -size * 0.025,

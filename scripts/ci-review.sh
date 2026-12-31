@@ -9,25 +9,21 @@
 
 set -euo pipefail
 
+if [ -z "${ANTHROPIC_API_KEY:-}" ]; then
+  echo "ANTHROPIC_API_KEY not set" >&2
+  exit 1
+fi
+
 # Mode 1: ultrareview — delegate to the cloud-based parallel reviewer
 # (Claude Code v2.1.120+). Shorter, cheaper for the runner, slower for
 # the user; runs more agents than a single -p invocation can.
 if [ "${1:-}" = "--ultrareview" ]; then
   target="${2:-HEAD}"
-  if [ -z "${ANTHROPIC_API_KEY:-}" ]; then
-    echo "ANTHROPIC_API_KEY not set" >&2
-    exit 1
-  fi
   exec claude ultrareview "$target"
 fi
 
 # Mode 2: classic headless review with -p.
 range="${1:-HEAD}"
-
-if [ -z "${ANTHROPIC_API_KEY:-}" ]; then
-  echo "ANTHROPIC_API_KEY not set" >&2
-  exit 1
-fi
 
 diff_text="$(git diff "$range")"
 

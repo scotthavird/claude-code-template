@@ -15,7 +15,6 @@ from pathlib import Path
 
 
 def load_logs(log_file):
-    """Load and parse JSONL log file."""
     logs = []
     if not Path(log_file).exists():
         print(f"Log file {log_file} not found.")
@@ -31,7 +30,6 @@ def load_logs(log_file):
 
 
 def analyze_tool_usage(logs):
-    """Analyze tool usage patterns."""
     print("TOOL USAGE ANALYSIS")
     print("=" * 50)
     
@@ -46,16 +44,12 @@ def analyze_tool_usage(logs):
     print(f"\nEvent type distribution:")
     for event, count in event_counts.most_common():
         print(f"  {event}: {count} times")
-    
-    return tool_counts, event_counts
 
 
 def analyze_temporal_patterns(logs):
-    """Analyze temporal patterns in tool usage."""
     print("\nTEMPORAL ANALYSIS")
     print("=" * 50)
     
-    # Parse timestamps and group by hour
     hourly_usage = defaultdict(int)
     daily_usage = defaultdict(int)
     
@@ -78,11 +72,9 @@ def analyze_temporal_patterns(logs):
 
 
 def analyze_tool_arguments(logs):
-    """Analyze common patterns in tool arguments."""
     print("\nTOOL ARGUMENTS ANALYSIS")
     print("=" * 50)
     
-    # Group by tool and analyze argument patterns
     tool_args = defaultdict(list)
     for log in logs:
         tool_name = log['tool_name']
@@ -91,29 +83,21 @@ def analyze_tool_arguments(logs):
             tool_args[tool_name].append(args)
     
     for tool, args_list in tool_args.items():
-        if len(args_list) > 0:
-            print(f"\n{tool} argument patterns:")
-            # Find common argument keys
-            all_keys = set()
-            for args in args_list:
-                all_keys.update(args.keys())
-            
-            for key in sorted(all_keys):
-                values = [args.get(key) for args in args_list if key in args]
-                unique_values = len(set(str(v) for v in values))
-                print(f"  {key}: {len(values)} uses, {unique_values} unique values")
+        print(f"\n{tool} argument patterns:")
+        all_keys = set()
+        for args in args_list:
+            all_keys.update(args.keys())
+        
+        for key in sorted(all_keys):
+            values = [args.get(key) for args in args_list if key in args]
+            unique_values = len(set(str(v) for v in values))
+            print(f"  {key}: {len(values)} uses, {unique_values} unique values")
 
 
 def generate_summary_report(logs):
-    """Generate a summary report."""
     print("\nSUMMARY REPORT")
     print("=" * 50)
     
-    if not logs:
-        print("No logs found to analyze.")
-        return
-    
-    # Time range
     timestamps = []
     for log in logs:
         try:
@@ -131,13 +115,10 @@ def generate_summary_report(logs):
         print(f"Total duration: {duration}")
         print(f"Events per day: {len(logs) / max(1, duration.days):.1f}")
     
-    # Most active tools
     tool_counts = Counter(log['tool_name'] for log in logs)
-    if tool_counts:
-        most_used = tool_counts.most_common(1)[0]
-        print(f"Most used tool: {most_used[0]} ({most_used[1]} times)")
+    most_used = tool_counts.most_common(1)[0]
+    print(f"Most used tool: {most_used[0]} ({most_used[1]} times)")
     
-    # Event distribution
     event_counts = Counter(log['event_type'] for log in logs)
     print(f"Event types: {', '.join(event_counts.keys())}")
 
@@ -153,7 +134,6 @@ def main():
     
     logs = load_logs(args.log_file)
     
-    # Apply filters
     if args.tool:
         logs = [log for log in logs if log.get('tool_name') == args.tool]
         print(f"Filtered to tool: {args.tool}")
@@ -166,7 +146,6 @@ def main():
         print("No logs found matching criteria.")
         return
     
-    # Run analyses
     analyze_tool_usage(logs)
     analyze_temporal_patterns(logs)
     analyze_tool_arguments(logs)
@@ -174,4 +153,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main() 
+    main()

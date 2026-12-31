@@ -78,10 +78,6 @@ export function castMarkers(cast: Cast): Record<string, number> {
   return out;
 }
 
-export function castDuration(cast: Cast): number {
-  return cast.events.length ? cast.events[cast.events.length - 1][0] : 0;
-}
-
 /** Apply regex scrubs to every output event (and markers are left alone). */
 export function scrubCast(
   cast: Cast,

@@ -52,10 +52,12 @@ check 'context window only' \
   "{$COST,\"context_window\":{\"context_window_size\":200000}}" "$BASE · 200k context"
 
 mkdir -p "$TMP/logs"
-printf '%s\n' '{"tool_name":"Bash","duration_ms":120}' '{"tool_name":"Bash","duration_ms":80}' \
+printf '%s\n' \
+  '{"full_input":{"session_id":"s1","tool_name":"Bash","duration_ms":120}}' \
+  '{"full_input":{"session_id":"s1","tool_name":"Bash","duration_ms":80}}' \
   >"$TMP/logs/PostToolUse-events.jsonl"
 check 'top tools stay last' \
-  "{$COST,\"model\":\"claude-opus-5-5\",\"context_window\":{\"context_window_size\":1000000}}" \
+  "{$COST,\"session_id\":\"s1\",\"model\":\"claude-opus-5-5\",\"context_window\":{\"context_window_size\":1000000}}" \
   "$BASE · claude-opus-5-5 · 1M context · top tools: Bash:200ms×2"
 
 printf '\n%d passed, %d failed\n' "$pass" "$fail"

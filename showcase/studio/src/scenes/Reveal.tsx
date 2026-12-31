@@ -10,7 +10,7 @@ import {
 import { fonts } from "../brand/fonts";
 import { color, motion } from "../brand/tokens";
 import { Background } from "../components/Background";
-import { Eyebrow, Rich, VersionChip } from "../components/Overlays";
+import { Rich, VersionChip } from "../components/Overlays";
 import type { FilmData } from "../lib/film";
 import { shapeOf, unit } from "../lib/layout";
 
@@ -176,9 +176,6 @@ export const Reveal: React.FC<{ film: FilmData }> = ({ film }) => {
           padding: 80 * u,
         }}
       >
-        <Eyebrow scale={u} tone={color.inkFaint} p={0}>
-          {" "}
-        </Eyebrow>
         <RevealBlock film={film} />
       </AbsoluteFill>
     </AbsoluteFill>
