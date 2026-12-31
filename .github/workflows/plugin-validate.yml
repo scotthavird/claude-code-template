@@ -55,6 +55,9 @@ jobs:
       - name: Check that hooks still run after a cd
         run: bash scripts/test-hooks-after-cd.sh
 
+      - name: Check that secrets are redacted
+        run: bash scripts/hooks/test-redaction.sh
+
       - name: Test the event logger and session cost hooks
         run: |
           bash scripts/hooks/test-log-hook-event.sh

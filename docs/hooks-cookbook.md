@@ -123,6 +123,9 @@ v2.1.122 `hookSpecificOutput.updatedToolOutput` field — the hook rewrites
 the tool result the model sees, replacing secret-shaped strings (API
 keys, JWTs, AWS access keys, GitHub PATs, Slack tokens) with
 `[REDACTED-*]` markers. Fail-open: leaves output untouched on parse error.
+Words that end in `sk-`, such as `task-2026…` ids, are left alone.
+
+Tests: `bash scripts/hooks/test-redaction.sh`.
 
 ### 7. Desktop notifications for background agents
 
