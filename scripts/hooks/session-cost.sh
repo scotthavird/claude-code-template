@@ -40,7 +40,7 @@ context="$(printf '%s' "$payload" | jq -r '
 
 # Per-tool timing for this session, from the entries log-hook-event.sh writes
 # (the hook payload is under full_input).
-posttool_log="logs/PostToolUse-events.jsonl"
+posttool_log="${CLAUDE_PROJECT_DIR:-.}/logs/PostToolUse-events.jsonl"
 if [ -f "$posttool_log" ]; then
   session="$(printf '%s' "$payload" | jq -r '.session_id // empty' 2>/dev/null)"
   top="$(jq -rn --arg session "$session" '

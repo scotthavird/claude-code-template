@@ -11,6 +11,20 @@ via exit code:
 
 See the [official hooks reference](https://code.claude.com/docs/en/hooks).
 
+## Paths
+
+Hooks and the status line run in the session's current folder, which
+changes when Claude runs `cd`. With a relative path, one `cd` into a
+subfolder means the script isn't found and the hook is silently skipped.
+So:
+
+- Start every script path with `"$CLAUDE_PROJECT_DIR"/`, quoted in case the
+  project path has spaces.
+- Inside a script, build the paths you write to from
+  `${CLAUDE_PROJECT_DIR:-.}` too, or files end up in the subfolder.
+
+Tests: `bash scripts/test-hooks-after-cd.sh`.
+
 ## Events
 
 | Event                | When                               | Can block?                | Available since                                                 |
@@ -168,7 +182,7 @@ on the matcher group:
     {
       "type": "command",
       "if": "Bash(git push *)",
-      "command": "bash scripts/hooks/notify-push.sh"
+      "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/notify-push.sh"
     }
   ]
 }

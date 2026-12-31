@@ -4,7 +4,9 @@
 # This script logs all hook events to JSON files for later analysis
 # (one JSON object per line). Works with the Bash 3.2 that macOS ships.
 
-mkdir -p logs
+# Hooks run in the session's current folder, so anchor the logs to the project.
+LOG_DIR="${CLAUDE_PROJECT_DIR:-.}/logs"
+mkdir -p "$LOG_DIR"
 
 HOOK_INPUT=$(cat)
 
@@ -21,12 +23,12 @@ EVENT_TYPE=$(printf '%s' "$LOG_ENTRY" | jq -r '.event_type')
 
 # Log to both daily file and general events file
 DATE=$(date +"%Y-%m-%d")
-printf '%s\n' "$LOG_ENTRY" >> "logs/hooks-${DATE}.jsonl"
-printf '%s\n' "$LOG_ENTRY" >> "logs/all-hooks.jsonl"
+printf '%s\n' "$LOG_ENTRY" >> "$LOG_DIR/hooks-${DATE}.jsonl"
+printf '%s\n' "$LOG_ENTRY" >> "$LOG_DIR/all-hooks.jsonl"
 
 # Also log to event-specific file for easier filtering
 # (session-cost.sh reads PostToolUse-events.jsonl)
-printf '%s\n' "$LOG_ENTRY" >> "logs/${EVENT_TYPE}-events.jsonl"
+printf '%s\n' "$LOG_ENTRY" >> "$LOG_DIR/${EVENT_TYPE}-events.jsonl"
 
 # Output success message (optional, can be removed for cleaner logs)
 echo "Logged $EVENT_TYPE event" >&2
